@@ -13,6 +13,7 @@ import {
   sendMessageWithGrounding, 
   sendMessageWithDeepThought 
 } from './services/geminiService';
+import { parseAndExecuteCommand, getRelevantMemories } from './services/commandParser';
 import { CheckCircleIcon } from './components/icons';
 
 export default function App() {
@@ -92,7 +93,19 @@ export default function App() {
     setIsLoading(true);
 
     try {
-      // Simulação de detecção de comando para adicionar lembrete
+      // Tenta executar comandos de integração primeiro
+      const commandResult = await parseAndExecuteCommand(text);
+      
+      if (commandResult.isCommand) {
+        const response: Message = {
+          role: 'model',
+          content: commandResult.response || commandResult.error || 'Comando executado'
+        };
+        setMessages(prev => [...prev, response]);
+        return;
+      }
+
+      // Comando de lembrete local
       if (text.toLowerCase().startsWith('lembrete:') || text.toLowerCase().startsWith('lembrar-me de')) {
         const reminderText = text.substring(text.indexOf(':') + 1).trim();
         const newReminder: Reminder = { id: Date.now(), text: reminderText };
@@ -103,16 +116,23 @@ export default function App() {
         };
         setMessages(prev => [...prev, response]);
       } else {
+        // Busca memórias relevantes antes de processar
+        const memories = await getRelevantMemories(text);
+        let contextualInfo = '';
+        if (memories.length > 0) {
+          contextualInfo = `\n\n[Contexto das memórias: ${memories.join('; ')}]`;
+        }
+
         let response: Message;
         if (mode === 'search' || mode === 'maps') {
-          response = await sendMessageWithGrounding(text, mode, geolocation);
+          response = await sendMessageWithGrounding(text + contextualInfo, mode, geolocation);
         } else if (mode === 'deepThought') {
-          response = await sendMessageWithDeepThought(text);
+          response = await sendMessageWithDeepThought(text + contextualInfo);
         } else {
           if (!chatRef.current) {
             chatRef.current = startChatSession();
           }
-          response = await sendMessageToGemini(chatRef.current, text);
+          response = await sendMessageToGemini(chatRef.current, text + contextualInfo);
         }
         setMessages(prev => [...prev, response]);
       }
