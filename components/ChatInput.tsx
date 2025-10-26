@@ -44,20 +44,20 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, onSaveSessi
   return (
     <form onSubmit={handleSubmit} className="relative">
       <div className="absolute bottom-full left-0 mb-2 flex items-center space-x-1">
-        <button type="button" onClick={() => setMode('chat')} className={`p-2 rounded-full transition-colors duration-200 ${mode === 'chat' ? 'bg-[#ffb91a]/20 text-[#ffb91a]' : 'text-gray-500 hover:bg-[#1a1a1a]'}`}>
+        <button type="button" onClick={() => setMode('chat')} className={`p-2 rounded-full transition-colors duration-200 ${mode === 'chat' ? 'bg-[#ffb91a]/20 text-[#ffb91a]' : 'text-gray-500 hover:bg-gray-900'}`}>
             <Tooltip text="Chat Padrão"><SparklesIcon className="w-5 h-5"/></Tooltip>
         </button>
-        <button type="button" onClick={() => setMode('search')} className={`p-2 rounded-full transition-colors duration-200 ${mode === 'search' ? 'bg-[#ffb91a]/20 text-[#ffb91a]' : 'text-gray-500 hover:bg-[#1a1a1a]'}`}>
+        <button type="button" onClick={() => setMode('search')} className={`p-2 rounded-full transition-colors duration-200 ${mode === 'search' ? 'bg-[#ffb91a]/20 text-[#ffb91a]' : 'text-gray-500 hover:bg-gray-900'}`}>
             <Tooltip text="Busca Web"><SearchIcon className="w-5 h-5"/></Tooltip>
         </button>
-        <button type="button" onClick={() => setMode('maps')} className={`p-2 rounded-full transition-colors duration-200 ${mode === 'maps' ? 'bg-[#ffb91a]/20 text-[#ffb91a]' : 'text-gray-500 hover:bg-[#1a1a1a]'}`}>
+        <button type="button" onClick={() => setMode('maps')} className={`p-2 rounded-full transition-colors duration-200 ${mode === 'maps' ? 'bg-[#ffb91a]/20 text-[#ffb91a]' : 'text-gray-500 hover:bg-gray-900'}`}>
             <Tooltip text="Busca Local"><MapIcon className="w-5 h-5"/></Tooltip>
         </button>
-        <button type="button" onClick={() => setMode('deepThought')} className={`p-2 rounded-full transition-colors duration-200 ${mode === 'deepThought' ? 'bg-[#ffb91a]/20 text-[#ffb91a]' : 'text-gray-500 hover:bg-[#1a1a1a]'}`}>
+        <button type="button" onClick={() => setMode('deepThought')} className={`p-2 rounded-full transition-colors duration-200 ${mode === 'deepThought' ? 'bg-[#ffb91a]/20 text-[#ffb91a]' : 'text-gray-500 hover:bg-gray-900'}`}>
              <Tooltip text="Análise Complexa"><BrainIcon className="w-5 h-5"/></Tooltip>
         </button>
       </div>
-      <div className="flex items-end space-x-2 bg-[#111] rounded-xl p-2">
+      <div className="flex items-end space-x-2 bg-black border border-gray-900 rounded-xl p-2">
         <textarea
           ref={textareaRef}
           value={text}
@@ -72,10 +72,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, onSaveSessi
           type="button"
           onClick={onSaveSession}
           disabled={isLoading}
-          className="flex-shrink-0 w-10 h-10 rounded-lg text-gray-400 flex items-center justify-center transition-colors duration-200 hover:bg-gray-700/50 hover:text-[#ffb91a] disabled:text-gray-600 disabled:cursor-not-allowed"
+          className="flex-shrink-0 w-10 h-10 rounded-lg text-gray-400 flex items-center justify-center transition-colors duration-200 hover:bg-gray-900 hover:text-[#ffb91a] disabled:text-gray-600 disabled:cursor-not-allowed"
           aria-label="Salvar sessão"
         >
-          <Tooltip text="Salvar Sessão no Drive"><DownloadIcon className="w-5 h-5" /></Tooltip>
+          <Tooltip text="Salvar Sessão"><DownloadIcon className="w-5 h-5" /></Tooltip>
         </button>
         <button
           type="submit"

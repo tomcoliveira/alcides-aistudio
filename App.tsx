@@ -189,6 +189,13 @@ export default function App() {
     showNotification('Nota baixada.');
   }, [notepadContent]);
 
+  const handleChatAreaClick = () => {
+    const inputElement = document.querySelector('textarea');
+    if (inputElement) {
+      (inputElement as HTMLTextAreaElement).focus();
+    }
+  };
+
   return (
     <div className="flex h-screen w-full bg-black text-gray-300 tracking-tight font-light" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 300 }}>
       {notification && (
@@ -199,10 +206,14 @@ export default function App() {
       )}
       <ServicePanel reminders={reminders} />
       <div className="flex flex-1 flex-col h-screen border-x border-gray-900">
-        <Header />
-        <main className="flex-1 flex flex-col overflow-y-auto p-4 md:p-6">
+        <header className="flex items-center p-6 border-b border-gray-900">
+            <h1 className="text-2xl font-light text-[#ffb91a]">
+                &gt;_
+            </h1>
+        </header>
+        <main className="flex-1 flex flex-col overflow-y-auto p-4 md:p-6 cursor-text" onClick={handleChatAreaClick}>
            {geoError && (
-             <div className="bg-[#1a1a1a] border border-yellow-500/30 text-yellow-400 text-sm p-2 rounded-md mb-4 text-center">
+             <div className="bg-black border border-yellow-500/30 text-yellow-400 text-sm p-2 rounded-md mb-4 text-center">
                {geoError}
              </div>
            )}

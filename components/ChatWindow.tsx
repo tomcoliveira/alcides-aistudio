@@ -22,7 +22,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ messages, isLoading }) =
       ))}
       {isLoading && (
         <div className="flex justify-start">
-            <div className="flex items-center space-x-2 bg-[#1a1a1a] rounded-2xl p-3 max-w-lg">
+            <div className="flex items-center space-x-2 bg-black border border-gray-900 rounded-2xl p-3 max-w-lg">
                 <div className="w-2 h-2 bg-[#ffb91a] rounded-full animate-pulse"></div>
                 <div className="w-2 h-2 bg-[#ffb91a] rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></div>
                 <div className="w-2 h-2 bg-[#ffb91a] rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></div>

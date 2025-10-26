@@ -14,7 +14,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
     // A simple markdown-like formatter for bold and code blocks
     const formatted = content
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-gray-100">$1</strong>')
-      .replace(/`([^`]+)`/g, '<code class="bg-gray-700/50 text-yellow-400 rounded px-1 py-0.5 text-sm">$1</code>');
+      .replace(/`([^`]+)`/g, '<code class="bg-gray-900 text-yellow-400 rounded px-1 py-0.5 text-sm">$1</code>');
     return <div dangerouslySetInnerHTML={{ __html: formatted.replace(/\n/g, '<br />') }} />;
   };
 
@@ -22,7 +22,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
   return (
     <div className={`flex items-start gap-4 ${isUser ? 'justify-end' : 'justify-start'}`}>
       {!isUser && (
-        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center">
+        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-black border border-gray-900 flex items-center justify-center">
           <AgentIcon className="w-5 h-5 text-[#ffb91a]" />
         </div>
       )}
@@ -31,7 +31,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
         className={`flex flex-col rounded-2xl p-4 max-w-lg ${
           isUser
             ? 'bg-[#ffb91a] text-black rounded-br-none'
-            : 'bg-[#1a1a1a] text-gray-300 rounded-bl-none'
+            : 'bg-black text-gray-300 rounded-bl-none border border-gray-900'
         }`}
       >
         <div className="prose prose-invert prose-sm max-w-none font-light leading-relaxed">
