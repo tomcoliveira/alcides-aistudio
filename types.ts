@@ -23,3 +23,8 @@ export interface Geolocation {
   latitude: number;
   longitude: number;
 }
+
+export interface Reminder {
+  id: number;
+  text: string;
+}
