@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-const CLICKUP_API_KEY = process.env.VITE_CLICKUP_API_KEY;
+const CLICKUP_API_KEY = process.env.VITE_CLICKUP_API_KEY || process.env.CLICKUP_API_KEY;
 const CLICKUP_BASE_URL = 'https://api.clickup.com/api/v2';
 
 async function clickupRequest(endpoint: string, options: RequestInit = {}) {

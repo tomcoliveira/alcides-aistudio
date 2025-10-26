@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-const MEM0_API_KEY = process.env.VITE_MEM0_API_KEY;
-const MEM0_USER_ID = process.env.VITE_MEM0_USER_ID;
+const MEM0_API_KEY = process.env.VITE_MEM0_API_KEY || process.env.MEM0_API_KEY;
+const MEM0_USER_ID = process.env.VITE_MEM0_USER_ID || process.env.MEM0_USER_ID;
 const MEM0_BASE_URL = 'https://api.mem0.ai/v1';
 
 async function mem0Request(endpoint: string, options: RequestInit = {}) {
