@@ -4,7 +4,6 @@ import { Chat } from '@google/genai';
 import { ChatWindow } from './components/ChatWindow';
 import { ChatInput } from './components/ChatInput';
 import { ServicePanel } from './components/ServicePanel';
-import { Header } from './components/Header';
 import { Notepad } from './components/Notepad';
 import { Message, ChatMode, Geolocation, Reminder } from './types';
 import { 
