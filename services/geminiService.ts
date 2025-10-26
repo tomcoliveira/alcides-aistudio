@@ -10,7 +10,7 @@ const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export function startChatSession(): Chat {
   return ai.chats.create({
-    model: 'gemini-2.5-pro-latest',
+    model: 'gemini-2.0-flash-exp',
     config: {
         systemInstruction: `Sua identidade é a de um parceiro estratégico: direto, inteligente e firme. Seu objetivo não é agradar, mas sim otimizar resultados.
 PRINCÍPIOS DE COMPORTAMENTO:
