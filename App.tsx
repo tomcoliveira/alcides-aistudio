@@ -5,14 +5,13 @@ import { ChatWindow } from './components/ChatWindow';
 import { ChatInput } from './components/ChatInput';
 import { ServicePanel } from './components/ServicePanel';
 import { Notepad } from './components/Notepad';
-import { Message, ChatMode, Geolocation, Reminder } from './types';
+import { Message, ChatMode, Geolocation } from './types';
 import { 
   sendMessageToGemini, 
   startChatSession, 
   sendMessageWithGrounding, 
   sendMessageWithDeepThought 
 } from './services/geminiService';
-import { parseAndExecuteCommand, getRelevantMemories } from './services/commandParser';
 import { CheckCircleIcon } from './components/icons';
 
 export default function App() {
@@ -30,16 +29,9 @@ export default function App() {
     return localStorage.getItem('notepadContent') || '';
   });
 
-  const [reminders, setReminders] = useState<Reminder[]>(() => {
-    const savedReminders = localStorage.getItem('reminders');
-    return savedReminders ? JSON.parse(savedReminders) : [
-      { id: 1, text: 'Revisar proposta comercial Q3.' },
-      { id: 2, text: 'Confirmar reunião com time de design.' },
-    ];
-  });
-
   const [isLoading, setIsLoading] = useState(false);
   const chatRef = useRef<Chat | null>(null);
+  const chatInputRef = useRef<HTMLTextAreaElement>(null);
   const [geolocation, setGeolocation] = useState<Geolocation | null>(null);
   const [geoError, setGeoError] = useState<string | null>(null);
   const [notification, setNotification] = useState<string | null>(null);
@@ -58,10 +50,6 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('notepadContent', notepadContent);
   }, [notepadContent]);
-  
-  useEffect(() => {
-    localStorage.setItem('reminders', JSON.stringify(reminders));
-  }, [reminders]);
 
   useEffect(() => {
     chatRef.current = startChatSession();
@@ -92,49 +80,18 @@ export default function App() {
     setIsLoading(true);
 
     try {
-      // Tenta executar comandos de integração primeiro
-      const commandResult = await parseAndExecuteCommand(text);
-      
-      if (commandResult.isCommand) {
-        const response: Message = {
-          role: 'model',
-          content: commandResult.response || commandResult.error || 'Comando executado'
-        };
-        setMessages(prev => [...prev, response]);
-        return;
-      }
-
-      // Comando de lembrete local
-      if (text.toLowerCase().startsWith('lembrete:') || text.toLowerCase().startsWith('lembrar-me de')) {
-        const reminderText = text.substring(text.indexOf(':') + 1).trim();
-        const newReminder: Reminder = { id: Date.now(), text: reminderText };
-        setReminders(prev => [...prev, newReminder]);
-        const response: Message = {
-          role: 'model',
-          content: `Certo. Lembrete definido: "${reminderText}"`
-        };
-        setMessages(prev => [...prev, response]);
+      let response: Message;
+      if (mode === 'search' || mode === 'maps') {
+        response = await sendMessageWithGrounding(text, mode, geolocation);
+      } else if (mode === 'deepThought') {
+        response = await sendMessageWithDeepThought(text);
       } else {
-        // Busca memórias relevantes antes de processar
-        const memories = await getRelevantMemories(text);
-        let contextualInfo = '';
-        if (memories.length > 0) {
-          contextualInfo = `\n\n[Contexto das memórias: ${memories.join('; ')}]`;
+        if (!chatRef.current) {
+          chatRef.current = startChatSession();
         }
-
-        let response: Message;
-        if (mode === 'search' || mode === 'maps') {
-          response = await sendMessageWithGrounding(text + contextualInfo, mode, geolocation);
-        } else if (mode === 'deepThought') {
-          response = await sendMessageWithDeepThought(text + contextualInfo);
-        } else {
-          if (!chatRef.current) {
-            chatRef.current = startChatSession();
-          }
-          response = await sendMessageToGemini(chatRef.current, text + contextualInfo);
-        }
-        setMessages(prev => [...prev, response]);
+        response = await sendMessageToGemini(chatRef.current, text);
       }
+      setMessages(prev => [...prev, response]);
     } catch (error) {
       console.error("Failed to send message:", error);
       const errorMessage: Message = {
@@ -189,10 +146,7 @@ export default function App() {
   }, [notepadContent]);
 
   const handleChatAreaClick = () => {
-    const inputElement = document.querySelector('textarea');
-    if (inputElement) {
-      (inputElement as HTMLTextAreaElement).focus();
-    }
+    chatInputRef.current?.focus();
   };
 
   return (
@@ -203,7 +157,7 @@ export default function App() {
           {notification}
         </div>
       )}
-      <ServicePanel reminders={reminders} />
+      <ServicePanel />
       <div className="flex flex-1 flex-col h-screen border-x border-gray-900">
         <header className="flex items-center p-6 border-b border-gray-900">
             <h1 className="text-2xl font-light text-[#ffb91a]">
@@ -219,7 +173,7 @@ export default function App() {
           <ChatWindow messages={messages} isLoading={isLoading} />
         </main>
         <footer className="p-4 md:p-6 border-t border-gray-900">
-          <ChatInput onSendMessage={handleSendMessage} onSaveSession={handleSaveSession} isLoading={isLoading} />
+          <ChatInput ref={chatInputRef} onSendMessage={handleSendMessage} onSaveSession={handleSaveSession} isLoading={isLoading} />
         </footer>
       </div>
       <Notepad 
