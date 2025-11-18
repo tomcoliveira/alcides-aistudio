@@ -1,0 +1,3 @@
+[INFO] Integração com Notion detectada.
+[INFO] Integração com ClickUp detectada.
+[RISK] Comandos potencialmente destrutivos em arquivos: 3
